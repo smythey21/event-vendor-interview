@@ -1,0 +1,32 @@
+<h1>Search Events</h1>
+<p>Find events by name, location, category, or description.</p>
+
+<%= form_with url: events_search_path, method: :get, local: true, class: "search-form" do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Search events…" %>
+  <%= f.label :upcoming_only, "Upcoming only" %>
+  <%= f.check_box :upcoming_only, { checked: params[:upcoming_only] == "1" }, "1", "0" %>
+  <%= f.hidden_field :sort, value: params[:sort] %>
+  <%= f.submit "Search" %>
+<% end %>
+
+<% if @events.any? %>
+  <p><%= @events.size %> event(s) found.</p>
+  <ul class="vendor-list">
+    <% @events.each do |event| %>
+      <li>
+        <strong><%= event.name %></strong>
+        <% if event.locaton.present? %>
+          — <%= event.locaton %>
+        <% end %>
+        <% if event.event_date.present? %>
+          · <%= event.event_date.strftime("%b %d, %Y") %>
+        <% end %>
+        <% if event.vendor.present? %>
+          · Vendor: <%= event.vendor.name %>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No events found. Try a different search.</p>
+<% end %>
