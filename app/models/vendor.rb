@@ -1,4 +1,6 @@
 class Vendor < ApplicationRecord
+  has_many :events, dependent: :nullify
+
   def self.search(query)
     return all if query.blank?
 

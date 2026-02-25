@@ -23,6 +23,10 @@
   </head>
 
   <body>
+    <nav style="margin-bottom: 1rem;">
+      <%= link_to "Vendors", root_path %> |
+      <%= link_to "Event search", events_search_path %>
+    </nav>
     <%= yield %>
   </body>
 </html>

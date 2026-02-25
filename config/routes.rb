@@ -11,4 +11,5 @@ Rails.application.routes.draw do
 
   root "vendors#index"
   resources :vendors, only: %i[index show]
+  get "events/search", to: "events#index", as: :events_search
 end
