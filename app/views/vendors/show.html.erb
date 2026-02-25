@@ -1,0 +1,25 @@
+<%= link_to "← Back to search", vendors_path(q: params[:q]), class: "back-link" %>
+
+<h1><%= @vendor.name %></h1>
+
+<dl class="vendor-detail">
+  <% if @vendor.category.present? %>
+    <dt>Category</dt>
+    <dd><%= @vendor.category %></dd>
+  <% end %>
+
+  <% if @vendor.description.present? %>
+    <dt>Description</dt>
+    <dd><%= simple_format(@vendor.description) %></dd>
+  <% end %>
+
+  <% if @vendor.email.present? %>
+    <dt>Email</dt>
+    <dd><%= mail_to @vendor.email %></dd>
+  <% end %>
+
+  <% if @vendor.phone.present? %>
+    <dt>Phone</dt>
+    <dd><%= @vendor.phone %></dd>
+  <% end %>
+</dl>

@@ -1,0 +1,22 @@
+<h1>Find Vendors</h1>
+<p>Search for vendors by name, category, or description.</p>
+
+<%= form_with url: vendors_path, method: :get, local: true, class: "search-form" do |f| %>
+  <%= f.search_field :q, value: params[:q], placeholder: "Search vendors…" %>
+  <%= f.submit "Search" %>
+<% end %>
+
+<% if @vendors.any? %>
+  <ul class="vendor-list">
+    <% @vendors.each do |vendor| %>
+      <li>
+        <%= link_to vendor.name, vendor_path(vendor) %>
+        <% if vendor.category.present? %>
+          <span class="category">— <%= vendor.category %></span>
+        <% end %>
+      </li>
+    <% end %>
+  </ul>
+<% else %>
+  <p>No vendors found. Try a different search or browse all vendors with an empty search.</p>
+<% end %>
